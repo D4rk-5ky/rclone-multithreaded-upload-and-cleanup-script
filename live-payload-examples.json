@@ -7,7 +7,7 @@
     "device_id": "rclone_multithreaded_upload",
     "run_id": "rclone-example-success",
     "host": "example-host",
-    "version": "0.0.27",
+    "version": "0.0.30",
     "dry_run": false,
     "started_at": "2000-01-01T00:00:00.000311+00:00",
     "last_heartbeat": "2000-01-01T00:00:00.000366+00:00",
@@ -32,7 +32,8 @@
     "error": "",
     "warning": false,
     "message": "",
-    "finished_at": null
+    "finished_at": null,
+    "manufacturer": "rclone-multithreaded-upload"
   },
   "success": {
     "schema_version": 1,
@@ -42,7 +43,7 @@
     "device_id": "rclone_multithreaded_upload",
     "run_id": "rclone-example-success",
     "host": "example-host",
-    "version": "0.0.27",
+    "version": "0.0.30",
     "dry_run": false,
     "started_at": "2000-01-01T00:00:00.000311+00:00",
     "last_heartbeat": "2000-01-01T00:00:00.000503+00:00",
@@ -72,6 +73,7 @@
     "error": "",
     "warning": false,
     "message": "",
-    "finished_at": "2000-01-01T00:00:00.000450+00:00"
+    "finished_at": "2000-01-01T00:00:00.000450+00:00",
+    "manufacturer": "rclone-multithreaded-upload"
   }
 }
