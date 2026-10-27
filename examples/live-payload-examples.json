@@ -7,11 +7,11 @@
   "run_id": "synthetic-live-example",
   "manufacturer": "rclone-multithreaded-upload",
   "host": "example-host",
-  "version": "0.0.35",
+  "version": "0.0.37",
   "dry_run": false,
-  "started_at": "2000-01-01T06:44:48.459298+00:00",
-  "last_heartbeat": "2000-01-01T06:44:48.482003+00:00",
-  "runtime_seconds": 0.02,
+  "started_at": "2000-01-01T10:30:16.127685+00:00",
+  "last_heartbeat": "2000-01-01T10:30:16.167898+00:00",
+  "runtime_seconds": 10,
   "status": "running",
   "success": null,
   "exit_code": null,
@@ -20,8 +20,8 @@
   "completed": 14,
   "total": 35,
   "progress_percent": 40.0,
-  "transferred_bytes": null,
-  "bytes_per_second": null,
+  "transferred_bytes": 629145600,
+  "bytes_per_second": 62914560.0,
   "successful_datasets": [],
   "failed_datasets": [],
   "skipped_datasets": [],
@@ -37,6 +37,8 @@
     "schema_version": 1,
     "unit": "steps",
     "destination_count": 3,
+    "transferred_bytes": 629145600,
+    "bytes_per_second": 62914560.0,
     "activity_counts": {
       "Upload": 3
     },
@@ -47,8 +49,6 @@
     "running": 3,
     "failed": 0,
     "skipped": 4,
-    "completed_stages": 3,
-    "total_stages": 12,
     "remote_jobs": [
       {
         "name": "OneDrive",
@@ -79,8 +79,8 @@
             "activity": "Snapshot",
             "status": "SUCCESS",
             "error": "",
-            "started_at": "2000-01-01T06:44:48.459386+00:00",
-            "finished_at": "2000-01-01T06:44:48.460035+00:00"
+            "started_at": "2000-01-01T10:30:16.127794+00:00",
+            "finished_at": "2000-01-01T10:30:16.128688+00:00"
           },
           {
             "id": "pre_delete",
@@ -90,8 +90,8 @@
             "activity": "Cleanup",
             "status": "SKIPPED",
             "error": "No deletion/trash activity in this synthetic example",
-            "started_at": "2000-01-01T06:44:48.460735+00:00",
-            "finished_at": "2000-01-01T06:44:48.461377+00:00"
+            "started_at": "2000-01-01T10:30:16.129571+00:00",
+            "finished_at": "2000-01-01T10:30:16.130421+00:00"
           },
           {
             "id": "upload",
@@ -101,7 +101,7 @@
             "activity": "Upload",
             "status": "RUNNING",
             "error": "",
-            "started_at": "2000-01-01T06:44:48.479764+00:00",
+            "started_at": "2000-01-01T10:30:16.155603+00:00",
             "finished_at": null
           },
           {
@@ -150,15 +150,15 @@
           }
         ],
         "cleanup_jobs": [],
-        "stages": {
-          "reservation": "SUCCESS",
-          "upload": "PENDING",
-          "post_cleanup": "PENDING",
-          "final_quota": "PENDING"
-        },
         "stderr": "",
         "error": "",
-        "has_failures": false
+        "has_failures": false,
+        "transferred_bytes": 104857600,
+        "bytes_per_second": 10485760.0,
+        "average_bytes_per_second": 10485760.0,
+        "transfer_elapsed_seconds": 10,
+        "transfer_stats_received": true,
+        "transfer_stats_stale": false
       },
       {
         "name": "GDrive",
@@ -189,8 +189,8 @@
             "activity": "Snapshot",
             "status": "SUCCESS",
             "error": "",
-            "started_at": "2000-01-01T06:44:48.462638+00:00",
-            "finished_at": "2000-01-01T06:44:48.463335+00:00"
+            "started_at": "2000-01-01T10:30:16.132072+00:00",
+            "finished_at": "2000-01-01T10:30:16.133000+00:00"
           },
           {
             "id": "local_snapshot",
@@ -200,8 +200,8 @@
             "activity": "Snapshot",
             "status": "SUCCESS",
             "error": "",
-            "started_at": "2000-01-01T06:44:48.464327+00:00",
-            "finished_at": "2000-01-01T06:44:48.465121+00:00"
+            "started_at": "2000-01-01T10:30:16.133909+00:00",
+            "finished_at": "2000-01-01T10:30:16.134805+00:00"
           },
           {
             "id": "pre_rule:gdrive:Archive/",
@@ -211,8 +211,8 @@
             "activity": "Cleanup",
             "status": "SUCCESS",
             "error": "",
-            "started_at": "2000-01-01T06:44:48.465658+00:00",
-            "finished_at": "2000-01-01T06:44:48.466045+00:00"
+            "started_at": "2000-01-01T10:30:16.135703+00:00",
+            "finished_at": "2000-01-01T10:30:16.136573+00:00"
           },
           {
             "id": "reservation",
@@ -222,8 +222,8 @@
             "activity": "Quota planning",
             "status": "SUCCESS",
             "error": "",
-            "started_at": "2000-01-01T06:44:48.466553+00:00",
-            "finished_at": "2000-01-01T06:44:48.466970+00:00"
+            "started_at": "2000-01-01T10:30:16.137426+00:00",
+            "finished_at": "2000-01-01T10:30:16.138294+00:00"
           },
           {
             "id": "pre_delete",
@@ -233,8 +233,8 @@
             "activity": "Cleanup",
             "status": "SKIPPED",
             "error": "No deletion/trash activity in this synthetic example",
-            "started_at": "2000-01-01T06:44:48.467389+00:00",
-            "finished_at": "2000-01-01T06:44:48.467955+00:00"
+            "started_at": "2000-01-01T10:30:16.139105+00:00",
+            "finished_at": "2000-01-01T10:30:16.139946+00:00"
           },
           {
             "id": "upload",
@@ -244,7 +244,7 @@
             "activity": "Upload",
             "status": "RUNNING",
             "error": "",
-            "started_at": "2000-01-01T06:44:48.480503+00:00",
+            "started_at": "2000-01-01T10:30:16.156767+00:00",
             "finished_at": null
           },
           {
@@ -326,15 +326,15 @@
             "post_status": "PENDING"
           }
         ],
-        "stages": {
-          "reservation": "SUCCESS",
-          "upload": "PENDING",
-          "post_cleanup": "PENDING",
-          "final_quota": "PENDING"
-        },
         "stderr": "",
         "error": "",
-        "has_failures": false
+        "has_failures": false,
+        "transferred_bytes": 209715200,
+        "bytes_per_second": 20971520.0,
+        "average_bytes_per_second": 20971520.0,
+        "transfer_elapsed_seconds": 10,
+        "transfer_stats_received": true,
+        "transfer_stats_stale": false
       },
       {
         "name": "Mega",
@@ -365,8 +365,8 @@
             "activity": "Snapshot",
             "status": "SUCCESS",
             "error": "",
-            "started_at": "2000-01-01T06:44:48.469575+00:00",
-            "finished_at": "2000-01-01T06:44:48.470484+00:00"
+            "started_at": "2000-01-01T10:30:16.141755+00:00",
+            "finished_at": "2000-01-01T10:30:16.142692+00:00"
           },
           {
             "id": "local_snapshot",
@@ -376,8 +376,8 @@
             "activity": "Snapshot",
             "status": "SUCCESS",
             "error": "",
-            "started_at": "2000-01-01T06:44:48.471359+00:00",
-            "finished_at": "2000-01-01T06:44:48.471930+00:00"
+            "started_at": "2000-01-01T10:30:16.143542+00:00",
+            "finished_at": "2000-01-01T10:30:16.144383+00:00"
           },
           {
             "id": "pre_rule:mega:Archive/",
@@ -387,8 +387,8 @@
             "activity": "Cleanup",
             "status": "SUCCESS",
             "error": "",
-            "started_at": "2000-01-01T06:44:48.472590+00:00",
-            "finished_at": "2000-01-01T06:44:48.472994+00:00"
+            "started_at": "2000-01-01T10:30:16.145208+00:00",
+            "finished_at": "2000-01-01T10:30:16.146052+00:00"
           },
           {
             "id": "pre_rule:mega:Archive/Camera",
@@ -398,8 +398,8 @@
             "activity": "Cleanup",
             "status": "SUCCESS",
             "error": "",
-            "started_at": "2000-01-01T06:44:48.473391+00:00",
-            "finished_at": "2000-01-01T06:44:48.473905+00:00"
+            "started_at": "2000-01-01T10:30:16.146938+00:00",
+            "finished_at": "2000-01-01T10:30:16.147769+00:00"
           },
           {
             "id": "reservation",
@@ -409,8 +409,8 @@
             "activity": "Quota planning",
             "status": "SUCCESS",
             "error": "",
-            "started_at": "2000-01-01T06:44:48.474639+00:00",
-            "finished_at": "2000-01-01T06:44:48.475386+00:00"
+            "started_at": "2000-01-01T10:30:16.148607+00:00",
+            "finished_at": "2000-01-01T10:30:16.149463+00:00"
           },
           {
             "id": "pre_delete",
@@ -420,8 +420,8 @@
             "activity": "Cleanup",
             "status": "SKIPPED",
             "error": "No deletion/trash activity in this synthetic example",
-            "started_at": "2000-01-01T06:44:48.476114+00:00",
-            "finished_at": "2000-01-01T06:44:48.476902+00:00"
+            "started_at": "2000-01-01T10:30:16.150456+00:00",
+            "finished_at": "2000-01-01T10:30:16.151513+00:00"
           },
           {
             "id": "pre_trash",
@@ -431,8 +431,8 @@
             "activity": "Trash cleanup",
             "status": "SKIPPED",
             "error": "No deletion/trash activity in this synthetic example",
-            "started_at": "2000-01-01T06:44:48.477637+00:00",
-            "finished_at": "2000-01-01T06:44:48.478338+00:00"
+            "started_at": "2000-01-01T10:30:16.152482+00:00",
+            "finished_at": "2000-01-01T10:30:16.153516+00:00"
           },
           {
             "id": "upload",
@@ -442,7 +442,7 @@
             "activity": "Upload",
             "status": "RUNNING",
             "error": "",
-            "started_at": "2000-01-01T06:44:48.481236+00:00",
+            "started_at": "2000-01-01T10:30:16.158011+00:00",
             "finished_at": null
           },
           {
@@ -556,15 +556,15 @@
             "post_status": "PENDING"
           }
         ],
-        "stages": {
-          "reservation": "SUCCESS",
-          "upload": "PENDING",
-          "post_cleanup": "PENDING",
-          "final_quota": "PENDING"
-        },
         "stderr": "",
         "error": "",
-        "has_failures": false
+        "has_failures": false,
+        "transferred_bytes": 314572800,
+        "bytes_per_second": 31457280.0,
+        "average_bytes_per_second": 31457280.0,
+        "transfer_elapsed_seconds": 10,
+        "transfer_stats_received": true,
+        "transfer_stats_stale": false
       }
     ]
   }
