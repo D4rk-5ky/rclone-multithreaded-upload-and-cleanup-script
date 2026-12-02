@@ -36,7 +36,7 @@ Shell exit codes are 130 for SIGINT, 143 for SIGTERM, 129 for SIGHUP and 131 for
 
 ## Limits
 
-The tested target is Linux using the documented CLI, with /proc, process groups, pidfds and child-subreaper support. Non-POSIX normal jobs are explicitly rejected. Other POSIX systems retain group/watchdog/final-deadline logic but Linux-specific reaping and early child escalation are not exercised there. Frozen builds were not built or tested.
+The tested target is Linux using the documented CLI, with /proc, process groups, pidfds and child-subreaper support. Non-POSIX normal jobs are explicitly rejected. Other POSIX systems retain group/watchdog/final-deadline logic but Linux-specific reaping and early child escalation are not exercised there. The optional Linux x86_64 frozen build is documented in BUILDING.md; verification_report.txt distinguishes its executable checks from the source process-lifecycle test suite.
 
 Calling main() directly as a Python library bypasses the outer supervisor. Deliberately detached children that create a different session/process group are outside the inherited group; this application never launches its rclone/MQTT workers that way. Independently SIGKILLing both supervisor and watchdog job eliminates both monitors. No userspace program can promise immediate removal of a process stuck in uninterruptible kernel I/O, or cleanup after a machine crash.
 

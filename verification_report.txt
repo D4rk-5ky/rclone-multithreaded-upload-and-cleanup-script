@@ -1,99 +1,58 @@
-Verification report — rclone-multithreaded-upload 0.0.37
-Date: 2026-10-27
+Verification report — rclone-multithreaded-upload 0.0.38
+Date: 2026-12-02
+Base: cleaned main 0.0.37 (140a334ba1c56b52174b75b9ed8c5e477d75c91f)
+Target: next branch; no new GitHub release or tag.
 
 Scope
-Owner-requested cleanup of redundant and obsolete compatibility code after the
-per-destination measurement feature. Version increments exactly 0.0.1 from
-0.0.36; prior source/ZIP deliveries are preserved. Inspected the full
-source/config/doc/test inventory before edits. No required project file removed.
+Added Python 3 venv / PyInstaller build instructions, pinned dependencies.txt,
+build-linux.sh, the tested Linux x86_64 executable and third-party notices.
+Temporary venvs, build/, dist/, generated specs and bytecode are ignored.
+All 58 original tracked files are retained; package contains 77 files.
+Only runtime Python change: VERSION 0.0.37 -> 0.0.38.
+Both config examples and the owner's README disclaimer remain byte-identical.
+Current docs and synthetic packet versions are updated; historical changelog
+entries retain their original versions. Runtime safety behavior is unchanged.
 
-Changes and compatibility
-- Replaced six repeated stage pool/join/error handlers with run_remote_workers.
-  Phase callers retain candidate selection, worker limits, complete barriers and
-  prerequisite skips. StopAwareExecutor still handles cancellation and queued jobs.
-- Reused the shared STAGES tuple in completion/result classification.
-- Removed unused LivePreview.record_dataset, _dataset_list, completion builder
-  dataset keyword arguments, PublishResult.sent and unused Sequence type import.
-  Current rclone paths use atomic bulk update, validated extra and status directly.
-  Optional JSON array types, required standard fields and core-field protection
-  remain validated. Publisher wire schema, TLS, credentials and deadlines remain.
-- Removed completed_stages/total_stages compatibility fields and duplicate live
-  remote_jobs[].stages. Detailed steps/activity/metrics remain; console and
-  completion remotes[].stages preserve actual result-stage accounting.
-- Removed card support for historical failed status spelling and old activity-less
-  packets. Current manufacturer/role recognition and heartbeat/result fallback
-  remain. Install the matching app/card together; custom consumers of the removed
-  detailed-extension fields must use detailed steps or completion remotes[].stages.
-- Old root mqtt config conversion and obsolete aliases were already absent in
-  0.0.36; verified they stay absent/rejected. Current config options
-  and both complete config examples remain byte-identical.
+Build
+Fresh python3 -m venv .venv; pip install -r dependencies.txt; pip check: passed.
+./build-linux.sh: passed, using Python 3.14.4 and PyInstaller 6.22.3.
+Paho MQTT 2.2.0 bundled, including both worker entry points.
+Executable size: 10215432 bytes.
+Executable SHA-256: 949d428b54f53a53351f8571b523b0f827120695bb59477360789138db0a4649
+Linux x86_64; highest observed bundled GLIBC symbol: 2.38.
+Tested on glibc 2.43. Python is bundled; rclone is external.
 
-Before/after code count
-runtime_python: files 30 -> 30, physical lines 4,683 -> 4,546, code lines 3,868 -> 3,739, functions 171 -> 169.
-test_python: files 9 -> 9, physical lines 3,770 -> 3,828, code lines 3,389 -> 3,441, functions 244 -> 247.
-total_python: files 39 -> 39, physical lines 8,453 -> 8,374, code lines 7,257 -> 7,180, functions 415 -> 416.
-HA YAML: 2 files; 350 -> 350 physical lines;
-  305 -> 305 nonblank/noncomment lines.
-All code (Python including tests + HA YAML): 41 -> 41 files;
-  8,803 -> 8,724 physical lines,
-  79 fewer.
-Runtime Python: 137 fewer physical lines and
-129 fewer code lines. Tests grew by
-52 code lines; no tests were dropped. Net Python reduction:
-77 code lines. No minification or artificial comment/doc stripping.
-Method: Physical lines use splitlines() for every shipped .py file. Code lines are token-bearing, nonblank physical lines excluding comment-only and AST docstring-only lines; multiline non-docstring fixture strings are counted. Runtime and tests are disjoint. Docs, configs and payload JSON are not Python code. HA YAML physical/nonblank/noncomment lines are reported separately.
-Full raw metrics are also recorded in RELEASE_MANIFEST.json.
+Checks
+- bash syntax check for build-linux.sh: passed.
+- All 39 Python source/test files compile and parse as Python 3.10 syntax.
+- All tracked JSON files parse.
+- Executable --help, --version, and both actual configs/ examples validate.
+- Frozen supervisor executes two complete fake-rclone scenarios: all-success
+  and partial upload failure. Both destinations continue, three snapshots per
+  destination occur, cleanup runs and the lock is released. Expected exits 0/1.
+- Both real bundled Paho workers publish exact expected completion/live payloads
+  to a loopback MQTT stub in an isolated network namespace.
+- Scan of executable plus 428 decompressed archive entries/members: no original
+  personal identifiers or personal build paths found. 229 Python modules scanned.
+- All existing runtime/test Python sources match base, except VERSION.
+- Git ignore checks cover .venv/, venv/, env/, build/, dist/ and generated specs.
 
-Compile/CLI/config/schema/documentation/safety verification
-All Python source/tests compile and parse as Python 3.10 syntax.
-Code map covers all 416 explicit functions/methods, including nested helpers.
-config.example.json: all canonical fields present; actual validation exits 0 and prints overall/per-destination step totals.
-rclone-cctv-config.example.json: all canonical fields present; actual validation exits 0 and prints overall/per-destination step totals.
-CLI --help: expected exit 0.
-CLI --version: expected exit 0.
-CLI (no args): expected exit 2.
-CLI --unknown: expected exit 2.
-Exactly one success/failure file and one live packet file validate against real adapters; live 7/12/16-step destinations sum to 35 (14 settled).
-The retained YAML renders the supplied live packet, renamed entities and custom manufacturer with only its selector changed.
-Lean example inventory and current documentation links/references verified; no redundant examples reintroduced.
-Standard live/completion JSON fields and transport/automation remain intact; obsolete detailed-stage counters and unused Python convenience APIs are removed, as checked in the precise source comparison.
-Owner disclaimer preserved verbatim.
-22 runtime modules remain byte-identical, including configuration, upload/stat measurement, quotas/deletion/verification, backend resolution, locks, cancellation/process supervision and reporting adapter. Both complete configs, completion automation, requirements, owner workflow and CLI entry file remain byte-identical.
-Precise source audits confirm live publisher differs only by removal of unused record_dataset; completion library differs only by removal of _dataset_list/dataset builder keyword paths/PublishResult.sent and the unused type import. Current serializers, JSON validation, worker transport, credentials, TLS and deadlines are unchanged. Completion/result code differs only by reuse of the same STAGES tuple. Progress differs only by removal of unused four-stage compatibility counters and duplicate live stages; detailed planning/counters/transfer measurement are unchanged.
-All six existing per-destination phase operations have identical ASTs. Shared phase orchestration equivalence is checked separately across 648 scenarios; actual concurrent barriers, signals, descendant termination and transfer reporting are covered by the full offline suite.
-Deleted APIs, aliases and write-only cache are absent; completion examples use only standard identity/version fields.
-
-Exact old/new phase orchestration equivalence: 648 deterministic scenarios across all three phase runners, three destinations each, success/False/None/exception outcomes; return codes, candidate calls/job indices, worker limits, diagnostics, skipped dependents and stage/error states match. Deterministic in-memory executor used; actual concurrent barriers/cancellation are separately covered by the test suite.
-
-Offline suite command from the project root:
-  PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -v
-Environment: Python 3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0] on Linux.
-Result: 169 passed in 40.322 seconds; no skipped tests.
-All existing cases retained (two renamed/retargeted for current APIs); two added
-checks cover crashes in all six pools and cancellation/empty barriers. Tests cover
-actual concurrent fake-rclone CLI workers, publisher subprocesses with fake Paho,
-partial errors, shutdown/signals/descendants, quotas/deletion/barriers, independent
-measurement counters/aggregate rates and canonical HA card/automation rendering.
-
-Documentation and examples
-Current README and MQTT/live guides describe supported usage and fields; VERSIONING
-records the complete changes and counts. Code map covers all 416 explicit functions
-and methods including test helpers/commands. Exact owner disclaimer preserved.
-Both complete config examples remain unchanged. One success/failure JSON file, one
-live packet JSON, one canonical live card and one completion automation remain.
-Packets are regenerated through actual adapters with synthetic data only. Live
-sample: three destinations, 14/35 settled steps, 600 MiB combined measured bytes.
-No duplicate examples/card variants or temporary release/test artifacts were added.
-
-Package verification
-Original paths retained: 36/36.
-Previous paths retained: 58/58; no added/removed paths.
-Total: 58 files. Manifest membership equals ZIP membership. Every archived
-byte, CRC, per-file SHA256SUMS (except itself), sibling archive hash and executable
-entry mode are verified. No bytecode, caches, test logs or work scripts included.
+Existing test limitation
+Pristine source suite: 169 tests, 32 errors from old root-relative example paths.
+This pre-existing directory-move issue was also present in cleaned main 0.0.37.
+Separate disposable copy with aliases to configs/ and examples/: 169/169 pass,
+no skips. No fixture aliases or test source edits are included in this package.
+The build script and BUILDING.md use the actual shipped config locations.
 
 Limits
-No native rclone binary, real MQTT broker, HA instance, Pushover, TLS endpoint or
-cloud transfer/deletion was exercised. Real CLI/process/reporting paths use offline
-fake-rclone/fake-Paho fixtures. Python 3.10 syntax is checked; runtime tests use
-Python 3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]. Other platforms/frozen builds are untested.
+No real cloud transfer/deletion, production configuration or external broker was
+used. TLS and other operating systems/architectures/distributions are untested.
+Source signal/process-tree tests pass with fixture aliases; the frozen binary
+was tested for normal/failure supervision and MQTT, not the full signal matrix.
+Venv/package pins do not promise byte-identical builds across different systems.
+
+Package
+RELEASE_MANIFEST.json lists all shipped files and changes from base.
+SHA256SUMS covers every shipped file except itself. The complete project ZIP is
+verified against this file list and its exact bytes after extraction; no build
+cache, venv, Git metadata or private backup belongs in the archive.

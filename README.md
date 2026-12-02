@@ -1,6 +1,6 @@
 # rclone-multithreaded-upload
 
-Version 0.0.37
+Version 0.0.38
 
 `rclone-multithreaded-upload` uploads one or more local directories to independent rclone destinations while enforcing configured age, file-count, folder-size, and managed remote-size limits.
 
@@ -39,12 +39,16 @@ If a managed remote contains backup data, incorrect remote paths, cleanup paths,
 
 Always test with disposable data or a test remote first, run `--validate-config`, review the effective remote paths and cleanup limits, and keep at least one separate working backup that this application cannot delete.
 
+## Build or download the executable
+
+See [BUILDING.md](BUILDING.md) for Python 3 venv setup, the pinned `dependencies.txt`, PyInstaller build commands and executable checks. The verified Linux x86_64 executable is included at `bin/linux-x86_64/rclone-multithreaded-upload`. It bundles Python and MQTT support; rclone is installed separately. Temporary build output and the venv are ignored by Git.
+
 ## Start using the app
 
 Use a disposable test remote and source directory for the first run. From the extracted project folder:
 
 ```bash
-cp config.example.json config.json
+cp configs/config.example.json config.json
 ```
 
 Edit `config.json` with your actual source directories, rclone destinations, cleanup rules and limits. The examples use placeholder paths/remotes. Use `rclone-cctv-config.example.json` for the CCTV layout. Both examples show every canonical application config option, including all completion and live-preview settings.
@@ -52,8 +56,9 @@ Edit `config.json` with your actual source directories, rclone destinations, cle
 If you enable either MQTT channel, install its optional dependency into the Python environment running the script:
 
 ```bash
-python3 -m pip install -r requirements-mqtt.txt
-requirements-test.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-mqtt.txt
 ```
 
 Check configuration syntax and values, then review the printed settings:

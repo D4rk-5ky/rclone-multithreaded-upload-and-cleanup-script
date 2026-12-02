@@ -7,3 +7,13 @@ __pycache__/
 !payload-examples.json
 !live-payload-examples.json
 !RELEASE_MANIFEST.json
+
+# Local Python environments and PyInstaller intermediates.
+.venv/
+venv/
+env/
+build/
+dist/
+*.spec
+.pytest_cache/
+# Published executables are intentionally tracked under bin/, not dist/.
