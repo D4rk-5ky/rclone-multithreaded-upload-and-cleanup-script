@@ -1,0 +1,13 @@
+# Linux build + runtime dependencies, pinned for the verified build.
+# Paho supports both completion notifications and HA live preview.
+paho-mqtt==2.2.0
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.10
+altgraph==0.17.5
+packaging==26.4
+setuptools==84.2.1
+
+# Offline test dependencies (not application runtime requirements).
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+PyYAML==6.0.4

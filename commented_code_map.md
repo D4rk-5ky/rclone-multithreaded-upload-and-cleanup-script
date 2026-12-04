@@ -1265,7 +1265,7 @@ These are implementation routes, not public CLI options. The main entry point ch
 | `<frozen executable> --mqtt-status-worker` | Route a frozen executable to its completion hook. | Reuse the executable when no standalone Python worker file exists. |
 | `<frozen executable> --ha-live-preview-worker` | Route a frozen executable to its live hook. | Preserve the same process isolation for frozen builds. |
 
-`-B` suppresses worker bytecode writes. Authentication travels in JSON on stdin, not in arguments. Worker transport exit codes describe delivery; the adapter preserves the real rclone job code. This project does not supply or require a frozen build.
+`-B` suppresses worker bytecode writes. Authentication travels in JSON on stdin, not in arguments. Worker transport exit codes describe delivery; the adapter preserves the real rclone job code. The optional Linux x86_64 frozen build and its venv/PyInstaller workflow are documented in BUILDING.md.
 
 # Offline test function inventory
 
@@ -2937,3 +2937,18 @@ Live-mode upload commands use --use-json-log, --stats=1s, --stats-log-level=NOTI
 Current progress fields: progress_snapshot_locked returns only detailed workflow counters and measured aggregate metrics; remote_progress returns detailed steps, cleanup jobs, activity and transfer metrics. Summary stages remain authoritative internal results and completion remotes[].stages. No completed_stages/total_stages or duplicate live row stages are emitted. The card uses the current activity fields and failure spelling directly. Manufacturer and role discovery, pre-first-state entity lookup and expired-heartbeat handling remain necessary current behavior.
 
 The rclone completion builder uses validated extra metadata instead of template-only dataset arguments. Live outcome groups use LivePreview.update atomically. PublishResult.status is the transport status; it stays separate from the job exit code.
+
+## Linux build commands (0.0.38)
+
+`build-linux.sh` has no shell functions. It resolves its own directory, checks Linux x86_64 and `.venv/bin/python`, then invokes that interpreter's PyInstaller module with one-file output, no UPX, Paho MQTT submodule collection, generated specs/cache under `build/`, and output under `dist/linux-x86_64/`. It stops on failure and runs the existing harmless version/help/config-validation commands against the result. It never starts a normal upload job or installs dependencies automatically.
+
+| Command | Purpose |
+| --- | --- |
+| `python3 -m venv .venv` | Create the isolated build interpreter/environment. |
+| `python -m pip install -r dependencies.txt` | Install pinned build/runtime/test dependencies into the activated venv. |
+| `python -m pip check` | Verify installed dependency requirements. |
+| `./build-linux.sh` | Build and smoke-check the Linux executable using the venv. |
+| `sha256sum --check SHA256SUMS` | Verify shipped source, metadata, notices and binary hashes. |
+| `install -Dm755 dist/linux-x86_64/rclone-multithreaded-upload bin/linux-x86_64/rclone-multithreaded-upload` | Stage a successfully checked executable at its intentional tracked path. |
+
+The binary's existing supervisor, completion worker and live worker routes reuse the same runtime code as source execution. BUILDING.md documents external configs/rclone and OS/glibc requirements.

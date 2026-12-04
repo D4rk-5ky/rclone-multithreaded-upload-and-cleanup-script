@@ -10,6 +10,16 @@ Rollover rule:
 
 `0.0.100` is not used.
 
+## 0.0.38
+
+Python venv / PyInstaller build and a downloadable Linux x86_64 executable on next.
+
+- Added BUILDING.md, pinned dependencies.txt and build-linux.sh. Builds use .venv, collect Paho MQTT for both reporting workers and validate the resulting binary's help, version and both example configs.
+- Added the reviewed executable and bundled third-party notices under bin/linux-x86_64/. Ignored venvs, build/, dist/, generated specs and test caches.
+- Updated current documentation and synthetic payload versions to 0.0.38. Corrected the README setup command to use configs/ and a venv; preserved both complete config examples and the owner's disclaimer.
+- Application behavior, stage barriers, prerequisites, quotas, deletion modes, lock ownership and reporting remain unchanged. The only application Python change is the version constant.
+- Refreshed the complete project manifest, checksums and verification report. See verification_report.txt for build, offline test, executable and platform limitations.
+
 ## 0.0.37
 
 Owner-requested second cleanup after per-destination transfer reporting.

@@ -1,6 +1,6 @@
 # Syncerate template reporting for rclone-multithreaded-upload
 
-Version 0.0.37 uses the supplied completion 1.1.0 and live-preview 1.2.0 JSON contracts. The local modules retain standard JSON validation, independent configuration and bounded publisher workers. Rclone adapters populate completion results and bulk live dataset groups. The live module accepts a JSON-object `details` extension and an optional local pre-publish callback for parallel progress/measurement updates. Template-only dataset builder arguments and per-item recording helpers are not exposed by this application; optional completion metadata goes through the validated `extra` object.
+Version 0.0.38 uses the supplied completion 1.1.0 and live-preview 1.2.0 JSON contracts. The local modules retain standard JSON validation, independent configuration and bounded publisher workers. Rclone adapters populate completion results and bulk live dataset groups. The live module accepts a JSON-object `details` extension and an optional local pre-publish callback for parallel progress/measurement updates. Template-only dataset builder arguments and per-item recording helpers are not exposed by this application; optional completion metadata goes through the validated `extra` object.
 
 ## Configure the channels independently
 
@@ -57,7 +57,7 @@ Every completion payload has these template fields:
 | `warning` | Boolean; true if any remote's overall result was skipped. Warnings do not rewrite the result code. |
 | `schema_version` | Integer 1. |
 | `comment` | Optional root `comment` string, default empty. |
-| `version` | Application version, currently `"0.0.37"`. |
+| `version` | Application version, currently `"0.0.38"`. |
 | `timestamp`, `host`, `run_id` | UTC report timestamp, local hostname, unique run identifier. Both enabled channels share the run ID. |
 
 Rclone extensions are `event`, `failed_remotes`, `remotes` and overall `progress`. Identity/version use the standard `name`, `job` and `version` fields. Each remote retains its name, path, status, four stage statuses, and structured stage errors. It also has a `progress` object with its own planned steps/counts/current operations; a top-level `progress` object contains the overall totals. These are non-conflicting application extensions. Generic completion events omit Syncerate dataset sections; rclone diagnostics use `remotes`. See `payload-examples.json` for full success and failure examples.
